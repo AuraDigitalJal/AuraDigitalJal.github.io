@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>EST 68 · Seguimiento de reportes</title>
+<style>
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d2b37;background:#f2f4f6}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.shell{display:grid;grid-template-columns:238px 1fr;min-height:100vh}.side{background:#152c3b;color:#fff;display:flex;flex-direction:column;gap:28px;padding:26px 15px}.brand{display:flex;gap:12px;align-items:center;padding:0 8px}.mark{display:grid;place-items:center;background:#d8e8ec;color:#193747;width:46px;height:46px;border-radius:14px;font-weight:850;font-size:22px}.brand b{font-size:19px;letter-spacing:-.03em}.brand small{display:block;opacity:.66;font-size:11px}.side-label{color:#92aebd;text-transform:uppercase;font-size:10px;font-weight:750;letter-spacing:.18em;padding:0 16px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{background:transparent;border:0;border-radius:10px;color:#d2dee5;text-align:left;padding:12px 16px;display:flex;gap:10px;align-items:center;font-weight:600}.nav button:hover,.nav button.active{background:#315063;color:#fff}.nav button.active:before{content:"";width:4px;height:17px;background:#a8dae3;border-radius:10px}.sidebar-foot{margin-top:auto;padding:15px;border-radius:12px;background:#224153;color:#dae4ea;font-size:12px}.sidebar-foot b{display:block;color:white}.main{min-width:0}.top{background:#fff;border-bottom:1px solid #dde3e7;padding:22px clamp(20px,4vw,50px);display:flex;gap:16px;align-items:center;justify-content:space-between}.top small{color:#758493;font-size:11px;font-weight:750;letter-spacing:.12em}.top h1{font-size:23px;letter-spacing:-.045em;margin:1px 0}.chip{display:inline-flex;padding:6px 11px;border-radius:25px;background:#e8f0ec;color:#366d56;font-size:12px;font-weight:750;white-space:nowrap}.content{padding:30px clamp(18px,4vw,50px) 70px;max-width:1460px;margin:auto}.heading{display:flex;gap:15px;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap}.heading h2{font-size:24px;letter-spacing:-.045em;margin:0}.muted{color:#697989}.small{font-size:12px}.lead{margin-top:4px;color:#6a7885}.buttons{display:flex;flex-wrap:wrap;gap:8px}.btn{border-radius:9px;padding:10px 13px;border:1px solid #c9d5dc;background:white;color:#263c4c;font-weight:650;white-space:nowrap}.btn:hover{background:#eaf1f3}.btn.primary{background:#1e495a;color:white;border-color:#1e495a}.btn.primary:hover{background:#183b4a}.btn.danger{color:#8b3636;border-color:#e4bbbb}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:23px 0}.stat,.panel{background:white;border:1px solid #dfe7eb;border-radius:15px;box-shadow:0 2px 11px #2b47540c}.stat{padding:20px}.stat .num{display:block;font-size:33px;font-weight:800;letter-spacing:-.06em;line-height:1.2;color:#213b4a}.stat small{color:#738493;font-weight:600}.panel{padding:22px;margin-top:15px}.panel h3{margin:0 0 15px;font-size:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.toolbar .search{flex:1;min-width:210px}.input,textarea,select{border-radius:9px;border:1px solid #cbd6dd;background:white;padding:10px 12px;color:#233b47;width:100%;outline-color:#448799}.toolbar select{width:auto;min-width:130px}.table-wrap{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;background:#f6f8f9;color:#70808e;font-size:11px;letter-spacing:.05em;text-transform:uppercase}th,td{padding:11px 13px;border-bottom:1px solid #e8eef1;vertical-align:top}tr.data:hover{background:#f2f7f8;cursor:pointer}.strong{font-weight:750;color:#273e4a}.badge{border-radius:25px;padding:4px 9px;font-size:10px;font-weight:800;white-space:nowrap}.badge.LEVE{color:#286a56;background:#e4f3ec}.badge.GRAVE{color:#975021;background:#fcebdc}.badge.MUY_GRAVE{color:#8d3232;background:#fae5e5}.badge.SIN_CLASIFICAR{color:#536570;background:#edf1f4}.empty{text-align:center;color:#778c99;padding:44px 10px}.graph{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.bar{padding:10px 12px;background:#f4f8f9;border-radius:8px}.bar b{font-size:12px}.line{height:7px;background:#dbe4e9;margin-top:8px;border-radius:20px;overflow:hidden}.line i{height:100%;display:block;background:#478b95;border-radius:20px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field label{display:block;font-size:12px;font-weight:750;color:#465c6a;margin-bottom:5px}.field{margin-bottom:14px}.note{border:1px solid #d7e3e6;background:#eff7f8;padding:12px 14px;border-radius:10px;color:#315568;font-size:12px}.alert{background:#fce9e5;color:#8e4137;padding:12px;border-radius:9px;margin-bottom:12px}.success{background:#e2f5ea;color:#236749;padding:12px;border-radius:9px;margin-bottom:12px}.header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.alert-header{border:1px solid #d9a757;background:#fff5e2;color:#79521b;font-weight:750}.alert-header b{background:#965a17;color:#fff;border-radius:20px;padding:2px 7px;margin-left:5px}.alerts-modal{width:min(920px,100%)}.alerts-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px}.alerts-stats>div{padding:16px;border:1px solid #e6e8e9;border-radius:12px;display:flex;gap:11px;align-items:center}.alerts-stats strong{font-size:26px;color:#ad4a25}.alerts-stats span{font-size:12px;color:#697a84}.alerts-list{display:grid;gap:10px}.alert-item{padding:15px;border:1px solid #e2e7e9;border-radius:12px}.alert-item.critical{background:#fff7f1;border-left:5px solid #b75831}.alert-item.preventive{background:#faf7eb;border-left:5px solid #b69848}.alert-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.alert-item-top strong{font-size:14px}.alert-item-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;flex-wrap:wrap}.report-count{white-space:nowrap;font-size:12px;font-weight:750;color:#8b492f;border-radius:40px;background:#f8e2d9;padding:5px 10px}.alert-proof{display:block;padding:12px;border:1px solid #d9e5e8;border-radius:10px;margin:8px 0;cursor:pointer}.alert-proof:has(input:checked){border-color:#2b7886;background:#eaf5f7}.alert-proof small{display:block;color:#687985;padding-left:23px}.alert-info{font-size:12px;color:#63717d}.muted{color:#70838e}@media(max-width:680px){.alerts-stats{grid-template-columns:1fr}.header-actions{justify-content:flex-start}.alert-item-top,.alert-item-bottom{align-items:flex-start}.alert-item-bottom{display:block}.alert-item-bottom .buttons{margin-top:9px}}
+/* Alertas exclusivas de Subdirección: aviso rojo a pantalla completa sin borrar reportes */
+.sub-emergency{position:fixed;inset:0;z-index:200;background:#8b1020;color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:clamp(14px,3vw,36px);display:flex;justify-content:center;align-items:flex-start}
+.sub-emergency-panel{width:min(1120px,100%);margin:auto 0;background:#fff;color:#263944;border-radius:20px;box-shadow:0 20px 90px #30010b80;overflow:hidden}
+.sub-emergency-hero{background:linear-gradient(125deg,#a31627,#7d0b1a);color:#fff;padding:clamp(20px,4vw,38px)}
+.sub-emergency-eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;opacity:.92}
+.sub-emergency-hero h2{font-size:clamp(23px,4vw,38px);line-height:1.15;margin:10px 0}
+.sub-emergency-hero p{max-width:740px;line-height:1.55;margin:0;font-size:14px;color:#fff}
+.sub-emergency-counters{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.sub-emergency-counters span{border:1px solid #ffffff75;background:#ffffff20;border-radius:12px;padding:11px 15px;font-size:13px}
+.sub-emergency-counters strong{font-size:23px;display:inline-block;margin-right:8px}
+.sub-emergency-body{padding:clamp(16px,3vw,30px)}
+.sub-emergency-body h3{font-size:18px;margin:0 0 12px}
+.sub-emergency-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sub-emergency-item{border:1px solid #e8cfd4;border-left:5px solid #b91c30;border-radius:11px;padding:15px;background:#fff9f9}
+.sub-emergency-item strong{font-size:15px;display:block;overflow-wrap:anywhere}
+.sub-emergency-item .muted{font-size:12px;margin:4px 0 13px}
+.sub-emergency-actions{display:flex;flex-wrap:wrap;gap:7px}
+.sub-emergency-actions .btn{font-size:12px}
+.sub-emergency-notice{background:#fff8e8;border:1px solid #f0dda9;border-radius:11px;padding:14px 16px;margin-top:18px}
+.sub-emergency-notice summary{font-size:13px;font-weight:750;cursor:pointer}
+.sub-emergency-notice ul{margin:12px 0 0;padding-left:20px;font-size:13px;line-height:1.7}
+.sub-emergency-footer{padding:17px clamp(16px,3vw,30px);border-top:1px solid #e8edf0;display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.sub-emergency-footer .primary{background:#a31627;border-color:#a31627}
+.sub-alarm-btn{background:#b91c30!important;color:#fff!important;border-color:#b91c30!important}
+.sub-alarm-btn b{display:inline-block;padding:1px 7px;background:#fff;color:#891627;border-radius:20px;margin-left:4px}
+@media(max-width:700px){.sub-emergency{padding:0}.sub-emergency-panel{min-height:100vh;border-radius:0}.sub-emergency-list{grid-template-columns:1fr}.sub-emergency-footer{justify-content:stretch}.sub-emergency-footer .btn{flex:1}}
+.overlay{position:fixed;inset:0;background:#071a26a6;display:grid;place-items:center;padding:14px;z-index:9}.modal{background:white;width:min(700px,100%);max-height:92vh;overflow:auto;border-radius:16px;box-shadow:0 20px 80px #0c182950;padding:24px}.modalheader{display:flex;justify-content:space-between;gap:15px;align-items:start;margin-bottom:16px}.modalheader h2{margin:0;font-size:20px}.modalheader small{color:#7d8b95}.detail{margin-top:15px}.detail b{font-size:12px;color:#768591;letter-spacing:.03em;display:block;text-transform:uppercase}.detail p{white-space:pre-wrap;margin:5px 0}.timeline{border-left:3px solid #ccdde1;padding-left:16px;margin:12px 0}.timeline-item{margin-bottom:14px}.timeline-item b{font-size:13px}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gap{height:16px}.footer{font-size:11px;color:#80909b;margin-top:30px}.login{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(130deg,#102d3a,#234859)}.login-card{background:white;border-radius:19px;padding:40px;max-width:440px;width:100%;box-shadow:0 12px 65px #0004}.login-card h1{font-size:26px;margin:18px 0 7px}.login-card p{color:#687c88}.nowrap{white-space:nowrap}a{color:#1b6677}@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.shell{grid-template-columns:190px 1fr}.graph{grid-template-columns:repeat(2,1fr)}}@media(max-width:680px){.shell{display:block}.side{padding:12px;gap:8px}.side-label,.sidebar-foot{display:none}.brand{padding:1px}.nav{display:flex;flex-direction:row;overflow-x:auto;gap:5px}.nav button{padding:8px 10px;white-space:nowrap;font-size:11px}.nav button.active:before{display:none}.top{padding:16px 18px}.top h1{font-size:18px}.content{padding:18px 12px 48px}.panel{padding:15px}.stat{padding:14px}.stat .num{font-size:25px}.heading h2{font-size:22px}.grid2,.graph{grid-template-columns:1fr}.modal{padding:17px}}
+@media print{.side,.top .chip,.buttons,.toolbar,.footer,.btn{display:none!important}.shell{display:block}.content{padding:0}.panel,.stat{box-shadow:none}body{background:white}}
+
+/* Identidad visual EST 68 basada en CONTROL DE ASISTENCIA DE PERSONAL,
+   versión 23–27 noviembre 2026: vino #7B2C2A, arena #E7D5A7, gris #F7F7F7. */
+:root{color:#232323;background:#f6f5f2}
+body{background:#f6f5f2}
+.side{background:#fff;color:#2c2b29;border-right:1px solid #e0d6c4;box-shadow:2px 0 12px #342e2612;gap:21px}
+.brand{padding:10px 8px 20px;border-bottom:2px solid #e7d5a7}
+.mark{width:58px;height:58px;flex-shrink:0;border:1px solid #e4d2b6;border-radius:11px;background:#fff;color:#7b2c2a;box-shadow:none}
+.mark img{display:block;width:51px;height:51px;object-fit:contain}
+.brand b{color:#7b2c2a;font-size:19px;letter-spacing:0}
+.brand small{color:#645c51;opacity:1;font-size:11px}
+.side-label{color:#7b2c2a;letter-spacing:.13em}
+.nav button{color:#343333;border-radius:7px;font-weight:650}
+.nav button:hover,.nav button.active{background:#f3eddf;color:#6f2929}
+.nav button.active:before{background:#7b2c2a;border-radius:1px}
+.sidebar-foot{background:#f7f4ee;color:#60594e;border:1px solid #e6ddcc;border-radius:8px}
+.sidebar-foot b{color:#7b2c2a}
+.main{background:#f6f5f2}
+.top{background:#fff;border-bottom:3px solid #7b2c2a;box-shadow:0 2px 8px #322c2311}
+.top small{color:#59514a;letter-spacing:.075em}
+.top h1{color:#7b2c2a;letter-spacing:-.02em;font-weight:750}
+.top-identity{display:flex;gap:14px;align-items:center}
+.top-school-symbol{width:48px;height:48px;object-fit:contain;flex:none}
+.chip{background:#f4efe5;color:#5b473a}
+.heading h2{color:#332c29;letter-spacing:-.025em}
+.lead,.muted,.stat small,.empty{color:#68635c}
+.stat,.panel{border:1px solid #e3ddd3;border-radius:9px;box-shadow:0 2px 8px #3430290a}
+.stat .num{color:#7b2c2a;letter-spacing:-.035em}
+.btn{border:1px solid #cfc4b3;border-radius:7px;color:#493a36;background:#fff}
+.btn:hover{background:#f8f1e6}
+.btn.primary{background:#7b2c2a;border-color:#7b2c2a;color:#fff}
+.btn.primary:hover{background:#632324;border-color:#632324}
+.input,textarea,select{border:1px solid #cfc9bf;color:#2b2927;outline-color:#7b2c2a}
+th{background:#e7d5a7;color:#2d2925;font-size:11px;font-weight:800;letter-spacing:.03em}
+th,td{border-bottom:1px solid #dedbd6}
+tr.data:hover{background:#faf4e9}
+.strong{color:#2b2927}
+.bar{background:#f6f2ea}
+.line{background:#e9e1d5}
+.line i{background:#7b2c2a}
+.note{border-color:#e8d9bd;background:#fcf8ef;color:#574f42}
+.alert-header{background:#fdf4e1;color:#765122;border-color:#e4cda1}
+.alert-header b{background:#9a692d}
+.alert-proof:has(input:checked){background:#f8f0df;border-color:#b99d68}
+.login{background:linear-gradient(145deg,#f3efe7,#e8e1d7)}
+.login-card{border-radius:12px;border:1px solid #ded1ba;border-top:5px solid #7b2c2a;box-shadow:0 16px 55px #4d30261c}
+.login-card h1{color:#7b2c2a}
+.login-logos{display:flex;gap:20px;align-items:center;justify-content:center;border-bottom:1px solid #e9dfce;padding-bottom:17px;margin-bottom:15px}
+.login-tech-logo{display:block;width:60px;height:60px;object-fit:contain}
+.login-institution{color:#302b26;font-size:12px;font-weight:800;line-height:1.65;letter-spacing:.025em}
+.footer{color:#6e685f}
+@media(max-width:680px){
+ .side{border-right:0;border-bottom:1px solid #e4d6c0}
+ .brand{padding:0 6px 10px}
+ .mark{width:46px;height:46px}
+ .mark img{width:41px;height:41px}
+ .top-school-symbol{width:38px;height:38px}
+ .top-identity{gap:9px}
+ .top h1{font-size:18px}
+}
+
+/* Indicadores operativos navegables del panel general */
+.stat-action{width:100%;display:block;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.stat-action:hover{border-color:#b18b79;box-shadow:0 6px 17px #6b3c3524;transform:translateY(-1px)}
+.stat-action:focus-visible,.group-report-button:focus-visible{outline:3px solid #9a6e40;outline-offset:3px}
+.stat-topline{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.stat-link{font-size:11px;color:#7b2c2a;font-weight:750;white-space:nowrap}
+.group-report-button{border:1px solid #e1dbd0;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.group-report-button:hover{background:#f3e9d8;border-color:#bea28a}
+.group-report-button .line{display:block}
+.group-report-button .flex{display:flex}
+.kpi-list-scroll{overflow-y:auto;max-height:min(68vh,690px);padding-right:4px}
+.kpi-followups{display:grid;gap:10px}
+.kpi-followup{border:1px solid #e4ded4;border-radius:9px;padding:13px 15px;background:#fff}
+.kpi-followup.is-pending{border-left:5px solid #ab7334;background:#fffaf2}
+.kpi-followup-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.kpi-followup-top strong{color:#2d2b29}
+.kpi-followup-meta{color:#756d63;font-size:12px;margin:4px 0 8px}
+.kpi-followup-detail{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#423e39;margin:7px 0 10px}
+.kpi-followup-status{font-size:11px;font-weight:750;padding:4px 8px;border-radius:20px;background:#f0e9db;color:#65523a;white-space:nowrap}
+.kpi-followup-status.done{background:#edf4ec;color:#366443}
+.kpi-followup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.kpi-followup-actions .btn{font-size:12px;padding:7px 10px}
+.kpi-dialog-nav{display:flex;gap:8px;margin:12px 0 16px;flex-wrap:wrap}
+.kpi-dialog-nav .btn[aria-current="page"]{background:#7b2c2a;color:#fff;border-color:#7b2c2a}
+@media(max-width:680px){.kpi-followup-top{flex-direction:column;gap:5px}.stat-link{font-size:10px}}
+
+.account-list{border:1px solid #e6dbca;border-radius:9px;overflow:hidden;margin:14px 0 18px}
+.account-row{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 13px;border-bottom:1px solid #eee5da}
+.account-row:last-child{border-bottom:0}
+.account-status{font-size:11px;background:#f5ede0;color:#835c30;padding:5px 9px;border-radius:15px;white-space:nowrap}
+.account-status.account-active{background:#e7f3e9;color:#285e39}
+@media(max-width:580px){.account-row{flex-direction:column;align-items:flex-start}.account-status{white-space:normal}}
+</style></head><body><div id="app"><div class="login"><div class="login-card"><b>EST 68</b><h1>Preparando plataforma…</h1><p>Verificando acceso de prueba.</p></div></div></div><script src="/est68/assets/jspdf.umd.min.js"></script>
+<script src="/est68/assets/expediente-pdf.js"></script>
+<script>
+(function(){'use strict';
+const app=document.getElementById('app');
+const esc=s=>String(s===null||s===undefined?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const severityBadge=s=>'<span class="badge '+esc((s||'SIN CLASIFICAR').replaceAll(' ','_'))+'">'+esc(s||'SIN CLASIFICAR')+'</span>';
+const key=(()=>{const match=(location.hash||'').match(/^#acceso=([A-Za-z0-9_-]{31,180})$/);const k=match?match[1]:'';if(k){sessionStorage.setItem('est68-test-key',k);history.replaceState(null,'',location.pathname+location.search);return k;}return sessionStorage.getItem('est68-test-key')||'';})();
+let D={students:[],reports:[],followups:[],teachers:[],subjects:[],assignments:[],alertVerifications:[]},tab='resumen',term='',group='TODOS',severity='TODAS',dialog='',chosen='',msg='',status='',alertReturnStudent='',accounts=[];
+let staffToken=sessionStorage.getItem('est68-staff-session')||sessionStorage.getItem('est68-sub-session')||'',staffName='Personal autorizado',staffRole=key?'administrador':'',mustChange=false;
+const roleNames={administrador:'Administrador',prefectura:'Prefectura',trabajo_social:'Trabajo Social',subdireccion:'Subdirección'};
+const canManage=()=>!!key||staffRole==='administrador';
+const canManageUsers=()=>!key&&staffRole==='administrador';
+const canCapture=()=>canManage()||staffRole==='prefectura';
+const canVerify=()=>canManage()||staffRole==='subdireccion';
+let subAlarmArmed=false,lastUrgentSnapshot=[];
+function urgentAlerts(){return activeAlerts().filter(a=>a.count>=3)}
+function criticalSignature(){return urgentAlerts().map(a=>a.student.id+':'+a.count)}
+function showSubAlarmAfterData(){
+ const now=criticalSignature(),newCases=now.some(x=>!lastUrgentSnapshot.includes(x));
+ if(!canManage()&&staffRole==='subdireccion'&&staffToken&&now.length&&(subAlarmArmed||(lastUrgentSnapshot.length>0&&newCases)))dialog='subEmergency';
+ lastUrgentSnapshot=now;
+ subAlarmArmed=false;
+}
+
+const student=id=>D.students.find(x=>x.id===id)||null;
+const reportsFor=id=>D.reports.filter(x=>x.student_id===id).sort((a,b)=>b.report_date.localeCompare(a.report_date));
+const fupsFor=id=>D.followups.filter(x=>x.report_id===id).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+const date=s=>s?new Date(s+'T12:00:00').toLocaleDateString('es-MX',{year:'numeric',month:'short',day:'numeric'}):'—';
+const tip=t=>'<p class="note">'+esc(t)+'</p>';
+const navs=[['resumen','▦','Resumen'],['reportes','▤','Reportes'],['alumnos','♧','Alumnos'],['captura','＋','Nuevo reporte']];
+
+function activeAlerts(){
+ const counts=new Map();
+ D.reports.forEach(r=>counts.set(r.student_id,(counts.get(r.student_id)||0)+1));
+ const cleared=new Map();
+ (D.alertVerifications||[]).forEach(v=>cleared.set(v.student_id,Math.max(cleared.get(v.student_id)||0,Number(v.report_count_at_verification)||0)));
+ return D.students.flatMap(s=>{
+  const n=counts.get(s.id)||0;
+  if(n<2)return [];
+  if(n>=3&&n<=(cleared.get(s.id)||0))return [];
+  return [{student:s,count:n,level:n>=3?'critical':'notice'}];
+ }).sort((a,b)=>b.count-a.count||a.student.group_code.localeCompare(b.student.group_code)||a.student.full_name.localeCompare(b.student.full_name));
+}
+function alertProofs(studentId){
+ const ids=new Set(D.reports.filter(r=>r.student_id===studentId).map(r=>r.id));
+ return D.followups.filter(f=>ids.has(f.report_id)&&f.status==='realizado'&&(f.kind==='citatorio'||(f.kind==='medida'&&norm(f.detail).includes('cambio de activ'))));
+}
+function alertsMarkup(){
+ const arr=activeAlerts(),critical=arr.filter(a=>a.count>=3).length,notices=arr.filter(a=>a.count===2).length;
+ return '<div class="alerts-stats"><div><strong>'+critical+'</strong><span>Requieren verificación (3 o más)</span></div><div><strong>'+notices+'</strong><span>Atención preventiva (2 reportes)</span></div></div>'+
+ '<p class="note">Con tres o más reportes se debe comprobar que exista un citatorio o cambio de actividad realizado. La alerta se quita solo al pulsar Verificar; si se añade otro reporte, vuelve a aparecer.</p>'+
+ (arr.length?'<div class="alerts-list">'+arr.map(a=>'<article class="alert-item '+(a.count>=3?'critical':'preventive')+'"><div class="alert-item-top"><div><strong>'+esc(a.student.full_name)+'</strong><div class="muted">'+esc(a.student.group_code)+' · Ciclo 2026–2027</div></div><span class="report-count">'+a.count+' reportes</span></div><div class="alert-item-bottom"><span class="muted">'+(a.count>=3?'Revisión de citatorio o cambio de actividad pendiente.':'Seguimiento preventivo: revisar reincidencia.')+'</span><div class="buttons"><button class="btn" data-student="'+esc(a.student.id)+'">Expediente</button>'+(a.count>=3&&canVerify()?'<button class="btn primary" data-alert-review="'+esc(a.student.id)+'">Verificar actuación</button>':'')+'</div></div></article>').join('')+'</div>':'<div class="empty"><h3>No hay alertas activas</h3><p>Los casos verificados se conservan en el historial y reaparecerán al recibir nuevos reportes.</p></div>');
+}
+
+async function api(op,body){const url='https://ebilimvjethijiwisipz.supabase.co/functions/v1/est68-evaluacion?op='+encodeURIComponent(op);const payload=JSON.stringify({token:key,data:body||{}});const publicKey='sb_publishable_vjnP5Jd7t1REhbPvhkIbEw_i5nd2vbn';let res;try{res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:payload,cache:'no-store'});}catch(e){if(op!=='bootstrap')throw Error('Sin respuesta del servidor; comprueba el registro antes de reintentar.');try{res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','apikey':publicKey},body:payload,cache:'no-store'});}catch(e2){throw Error('No fue posible alcanzar Supabase desde '+location.origin+' ('+e2.message+').');}}let d;try{d=await res.json()}catch{throw Error('Respuesta de servidor no válida (HTTP '+res.status+').')}if(!res.ok)throw Error((d.error||d.message||'No se pudo realizar la operación.')+' (HTTP '+res.status+')');return d;}
+async function refresh(){status='Cargando datos reales…';render();try{D=await api('bootstrap');status='';showSubAlarmAfterData();render()}catch(e){status='ERROR: '+e.message;render()}}
+function shell(title,content){return '<div class="shell"><aside class="side"><div class="brand"><div class="mark"><img src="/est68/assets/emblema-secundaria-tecnica.svg" alt="Emblema de Educación Secundaria Técnica"></div><div><b>EST 68</b><small>Juchitlán, Jalisco</small></div></div><div class="side-label">PLATAFORMA ESCOLAR</div><nav class="nav">'+navs.filter(n=>canCapture()||n[0]!=='captura').map(n=>'<button data-tab="'+n[0]+'" class="'+(tab===n[0]?'active':'')+'"><span>'+n[1]+'</span>'+n[2]+'</button>').join('')+'</nav><div class="sidebar-foot"><b>CICLO ESCOLAR 2026–2027</b>Escuela Secundaria Técnica N.º 68<br>Seguimiento de reportes</div></aside><div class="main"><header class="top"><div class="top-identity"><img class="top-school-symbol" src="/est68/assets/emblema-secundaria-tecnica.svg" alt="Emblema de Secundaria Técnica"><div><small>ESCUELA SECUNDARIA TÉCNICA N.º 68</small><h1>'+esc(title)+'</h1></div></div><div class="header-actions">'+(staffRole==='subdireccion'&&urgentAlerts().length?'<button class="btn sub-alarm-btn" data-open-sub-alarm>⚠ Atención urgente <b>'+urgentAlerts().length+'</b></button>':'')+'<button class="btn alert-header" data-open-alerts>⚠ Alertas <b>'+activeAlerts().length+'</b></button><span class="chip">● Base escolar</span>'+(canManageUsers()?'<button class="btn" data-manage-accounts>Usuarios y permisos</button>':'')+
+ '<span class="chip">'+esc(key?'Acceso administrativo provisional':staffName)+' · '+esc(roleNames[key?'administrador':staffRole]||'Personal escolar')+'</span><button class="btn" data-logout>Salir</button>'+'</div></header><div class="content">'+(msg?'<div class="success">'+esc(msg)+'</div>':'')+(status?'<div class="'+(status.startsWith('ERROR')?'alert':'note')+'">'+esc(status)+'</div>':'')+content+'<div class="footer">EST 68 · Sistema de reportes · Acceso provisional de prueba. No compartas el enlace de acceso con personas no autorizadas.</div></div></div></div>'+(dialog?renderDialog():'');}
+const grouped=()=>Object.fromEntries(['1°A','1°B','1°C','2°A','2°B','2°C','3°A','3°B','3°C'].map(g=>[g,D.reports.filter(r=>r.group_code===g).length]));
+function stat(label,n,sub,target){return '<button type="button" class="stat stat-action" data-kpi="'+esc(target)+'" aria-label="Ver '+esc(label)+': '+esc(n)+'"><span class="stat-topline"><small>'+esc(label)+'</small><span class="stat-link">Ver detalle ↗</span></span><span class="num">'+esc(n)+'</span><small>'+esc(sub)+'</small></button>'}
+function summary(){const gr=grouped(),mx=Math.max(1,...Object.values(gr));const latest=[...D.reports].sort((a,b)=>b.report_date.localeCompare(a.report_date)).slice(0,8);return '<div class="heading"><div><h2>Panel general</h2><div class="lead">Información real del ciclo 2026–2027</div></div><div class="buttons"><button class="btn alert-header" data-open-alerts>⚠ Revisar alertas ('+activeAlerts().length+')</button><button class="btn" data-refresh>↻ Actualizar</button><button class="btn" data-export>⇩ Excel / CSV</button>'+(canCapture()?'<button class="btn primary" data-tab="captura">＋ Nuevo reporte</button>':'')+'</div></div><div class="stats">'+stat('Alumnos registrados',D.students.length,'9 grupos escolares','alumnos')+stat('Reportes',D.reports.length,'Historial cargado','reportes')+stat('Actuaciones',D.followups.length,'Seguimiento documentado','actuaciones')+stat('Pendientes',D.followups.filter(f=>f.status==='pendiente'||f.status==='asignado').length,'Pendientes o asignados','pendientes')+'</div><div class="panel"><h3>Reportes por grupo</h3><div class="graph">'+Object.entries(gr).map(([g,v])=>'<button type="button" class="bar group-report-button" data-group-report="'+esc(g)+'" aria-label="Ver reportes del grupo '+esc(g)+': '+v+'"><span class="flex" style="justify-content:space-between"><b>'+esc(g)+'</b><b>'+v+'</b></span><span class="line"><i style="width:'+(v/mx*100).toFixed(0)+'%"></i></span></button>').join('')+'</div></div><div class="panel"><h3>Reportes recientes</h3>'+reportTable(latest)+'</div>'}
+function reportTable(rs){return rs.length?'<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Alumno</th><th>Grupo</th><th>Materia</th><th>Tipo</th></tr></thead><tbody>'+rs.map(r=>'<tr class="data" data-report="'+esc(r.id)+'"><td class="nowrap">'+esc(date(r.report_date))+'</td><td class="strong">'+esc(student(r.student_id)?.full_name||'—')+'</td><td>'+esc(r.group_code)+'</td><td>'+esc(r.subject_snapshot||'—')+'</td><td>'+severityBadge(r.severity)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No hay reportes con los filtros seleccionados.</div>'}
+function reportScreen(){let rs=D.reports.filter(r=>{const s=student(r.student_id);return (group==='TODOS'||r.group_code===group)&&(severity==='TODAS'||r.severity===severity)&&norm((s?.full_name||'')+' '+r.reason+' '+r.subject_snapshot).includes(norm(term))}).sort((a,b)=>b.report_date.localeCompare(a.report_date));return '<div class="heading"><div><h2>Historial de reportes</h2><div class="lead">'+rs.length+' registros encontrados</div></div><div class="buttons"><button class="btn" data-export>⇩ Excel / CSV</button><button class="btn" data-print>Imprimir / PDF</button>'+(canCapture()?'<button class="btn primary" data-tab="captura">＋ Capturar</button>':'')+'</div></div><div class="panel"><div class="toolbar"><input class="input search" data-filter="term" placeholder="Buscar alumno, motivo o materia…" value="'+esc(term)+'"><select class="input" data-filter="group"><option value="TODOS">Todos los grupos</option>'+['1°A','1°B','1°C','2°A','2°B','2°C','3°A','3°B','3°C'].map(g=>'<option '+(group===g?'selected':'')+'>'+g+'</option>').join('')+'</select><select class="input" data-filter="severity">'+['TODAS','LEVE','GRAVE','MUY GRAVE','SIN CLASIFICAR'].map(s=>'<option '+(severity===s?'selected':'')+'>'+s+'</option>').join('')+'</select></div>'+reportTable(rs)+'</div>'}
+function studentScreen(){const ss=D.students.filter(s=>(group==='TODOS'||s.group_code===group)&&norm(s.full_name).includes(norm(term)));const count=new Map();D.reports.forEach(r=>count.set(r.student_id,(count.get(r.student_id)||0)+1));return '<div class="heading"><div><h2>Alumnos</h2><div class="lead">'+ss.length+' alumnos encontrados</div></div><div class="buttons">'+(canManage()?'<button class="btn primary" data-new-student>＋ Agregar alumno</button>':'')+'</div></div><div class="panel"><div class="toolbar"><input class="input search" data-filter="term" placeholder="Buscar nombre o apellido…" value="'+esc(term)+'"><select class="input" data-filter="group"><option value="TODOS">Todos los grupos</option>'+['1°A','1°B','1°C','2°A','2°B','2°C','3°A','3°B','3°C'].map(g=>'<option '+(group===g?'selected':'')+'>'+g+'</option>').join('')+'</select></div><div class="table-wrap"><table><thead><tr><th>Nombre completo</th><th>Grupo</th><th>N.º lista</th><th>Reportes</th></tr></thead><tbody>'+ss.map(s=>'<tr class="data" data-student="'+esc(s.id)+'"><td class="strong">'+esc(s.full_name)+'</td><td>'+esc(s.group_code)+'</td><td>'+esc(s.enrollment_no||'—')+'</td><td>'+esc(count.get(s.id)||0)+'</td></tr>').join('')+'</tbody></table></div></div>'}
+function reportFields(r){r=r||{};const chosenStudent=r.student_id||'';return '<div class="grid2"><div class="field"><label>Alumno *</label><select name="student_id" class="input" required><option value="">Selecciona un alumno</option>'+D.students.map(s=>'<option value="'+esc(s.id)+'" '+(s.id===chosenStudent?'selected':'')+'>'+esc(s.full_name)+' · '+esc(s.group_code)+'</option>').join('')+'</select></div><div class="field"><label>Fecha de reporte *</label><input class="input" name="report_date" type="date" required value="'+esc(r.report_date||new Date().toISOString().slice(0,10))+'"></div><div class="field"><label>Materia / Área</label><input name="subject_snapshot" class="input" placeholder="Materia o Prefectura" value="'+esc(r.subject_snapshot||'')+'"></div><div class="field"><label>Docente que reporta</label><input name="teacher_snapshot" list="docentes" class="input" value="'+esc(r.teacher_snapshot||'')+'"><datalist id="docentes">'+D.teachers.map(t=>'<option value="'+esc(t.full_name)+'">').join('')+'</datalist></div><div class="field"><label>Tipo de falta *</label><select name="severity" class="input">'+['LEVE','GRAVE','MUY GRAVE','SIN CLASIFICAR'].map(x=>'<option '+((r.severity||'LEVE')===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div></div><div class="field"><label>Motivo del reporte *</label><textarea class="input" name="reason" rows="5" required minlength="3" maxlength="5000">'+esc(r.reason||'')+'</textarea></div><div class="field"><label>Acuerdos establecidos</label><textarea class="input" name="agreements" rows="3">'+esc(r.agreements||'')+'</textarea></div>'}
+function capture(){return '<div class="heading"><div><h2>Nuevo reporte</h2><div class="lead">Registra una incidencia directamente en la base escolar</div></div></div><div class="panel">'+tip('El reporte que guardes aquí será REAL y quedará en el historial del alumno. Verifica la información antes de confirmar.')+'<div class="gap"></div><form id="new-report">'+reportFields()+'<div class="buttons"><button type="submit" class="btn primary">Guardar reporte</button><button type="button" class="btn" data-tab="reportes">Cancelar</button></div></form></div>'}
+function subEmergencyDialog(){
+ const pending=activeAlerts(),urgent=pending.filter(a=>a.count>=3),preventive=pending.filter(a=>a.count===2);
+ if(!urgent.length)return '';
+ return '<div class="sub-emergency" role="dialog" aria-modal="true" aria-labelledby="sub-emergency-title">'+
+ '<div class="sub-emergency-panel"><div class="sub-emergency-hero"><div class="sub-emergency-eyebrow">⚠ SUBDIRECCIÓN · ALERTA PRIORITARIA</div>'+
+ '<h2 id="sub-emergency-title">Alumnos que requieren atención</h2>'+
+ '<p>Hay estudiantes con tres o más reportes sin una verificación administrativa registrada. Revisa sus expedientes y confirma si existe un citatorio o cambio de actividad realizado.</p>'+
+ '<div class="sub-emergency-counters"><span><strong>'+urgent.length+'</strong> casos prioritarios</span><span><strong>'+preventive.length+'</strong> avisos preventivos</span></div></div>'+
+ '<div class="sub-emergency-body"><h3>Requieren verificación</h3><div class="sub-emergency-list">'+urgent.map(a=>
+ '<article class="sub-emergency-item"><strong>'+esc(a.student.full_name)+'</strong><div class="muted">'+esc(a.student.group_code)+' · '+a.count+' reportes · Ciclo 2026–2027</div>'+
+ '<div class="sub-emergency-actions"><button type="button" class="btn" data-student="'+esc(a.student.id)+'">Ver expediente</button>'+
+ '<button type="button" class="btn primary" data-alert-review="'+esc(a.student.id)+'">Revisar actuación</button></div></article>').join('')+'</div>'+
+ (preventive.length?'<details class="sub-emergency-notice"><summary>⚠ '+preventive.length+' alumnos con dos reportes · Ver seguimiento preventivo</summary><ul>'+
+ preventive.map(a=>'<li><button type="button" class="btn" data-student="'+esc(a.student.id)+'">'+esc(a.student.full_name)+' · '+esc(a.student.group_code)+'</button></li>').join('')+
+ '</ul></details>':'')+
+ '<p class="alert-info" style="margin-top:16px">Cerrar este aviso solo lo oculta en tu sesión; <b>no elimina las alertas ni modifica reportes</b>. Una alerta se resuelve únicamente tras verificar una actuación registrada como realizada.</p></div>'+
+ '<div class="sub-emergency-footer"><button type="button" class="btn" data-open-alerts>Ver todas las alertas</button>'+
+ '<button type="button" class="btn primary" data-dismiss-sub-alarm>Entendido · Ir al panel</button></div></div></div>';
+}
+
+function followupKpiDialog(pendingOnly){
+ const items=D.followups.filter(f=>!pendingOnly||f.status==='pendiente'||f.status==='asignado')
+  .map(f=>({followup:f,report:D.reports.find(r=>r.id===f.report_id)}))
+  .filter(x=>x.report)
+  .sort((a,b)=>String(b.followup.action_date||b.followup.created_at||'').localeCompare(String(a.followup.action_date||a.followup.created_at||'')));
+ const pendingCount=D.followups.filter(f=>f.status==='pendiente'||f.status==='asignado').length;
+ const kindName={llamada:'Llamada a familia',firma:'Recepción de firma',citatorio:'Citatorio',medida:'Medida',nota:'Nota'};
+ return '<div class="overlay"><div class="modal alerts-modal" role="dialog" aria-modal="true" aria-label="'+(pendingOnly?'Pendientes o asignados':'Actuaciones registradas')+'">'+
+ '<div class="modalheader"><div><small>SEGUIMIENTO DISCIPLINARIO · 2026–2027</small><h2>'+(pendingOnly?'Pendientes o asignados':'Actuaciones registradas')+'</h2><span class="muted">'+items.length+' actuaciones encontradas</span></div><button type="button" class="btn" data-close aria-label="Cerrar">✕</button></div>'+
+ '<div class="kpi-dialog-nav"><button type="button" class="btn" data-kpi="actuaciones" '+(!pendingOnly?'aria-current="page"':'')+'>Todas ('+D.followups.length+')</button>'+
+ '<button type="button" class="btn" data-kpi="pendientes" '+(pendingOnly?'aria-current="page"':'')+'>Pendientes o asignadas ('+pendingCount+')</button></div>'+
+ '<div class="kpi-list-scroll">'+(items.length?'<div class="kpi-followups">'+items.map(({followup:f,report:r})=>{
+ const s=student(r.student_id),open=f.status==='pendiente'||f.status==='asignado';
+ return '<article class="kpi-followup '+(open?'is-pending':'')+'"><div class="kpi-followup-top"><div><strong>'+esc(s?.full_name||'Alumno sin coincidencia')+'</strong>'+
+ '<div class="kpi-followup-meta">'+esc(r.group_code)+' · '+esc(r.subject_snapshot||'Área sin especificar')+' · Reporte del '+esc(date(r.report_date))+'</div></div>'+
+ '<span class="kpi-followup-status '+(f.status==='realizado'?'done':'')+'">'+esc(f.status||'Sin estado')+'</span></div>'+
+ '<b>'+esc(kindName[f.kind]||f.kind||'Actuación')+'</b>'+
+ '<div class="kpi-followup-meta">Fecha de actuación: '+esc(f.action_date?date(f.action_date):'No registrada')+'</div>'+
+ '<div class="kpi-followup-detail">'+esc(f.detail||'Sin detalle')+'</div>'+
+ '<div class="kpi-followup-actions"><button type="button" class="btn primary" data-report="'+esc(r.id)+'">Abrir reporte</button>'+
+ (s?'<button type="button" class="btn" data-student="'+esc(s.id)+'">Expediente del alumno</button>':'')+'</div></article>';
+ }).join('')+'</div>':'<div class="empty"><h3>No hay actuaciones '+(pendingOnly?'pendientes ni asignadas':'registradas')+'</h3><p>'+(pendingOnly?'Todos los seguimientos registrados se encuentran fuera de los estados pendiente y asignado.':'Todavía no hay actuaciones en los reportes.')+'</p></div>')+'</div>'+
+ '<div class="gap"></div><button type="button" class="btn" data-close>Cerrar ventana</button></div></div>';
+}
+function renderDialog(){
+if(dialog==='kpiActuaciones')return followupKpiDialog(false);
+if(dialog==='kpiPendientes')return followupKpiDialog(true);
+if(dialog==='subEmergency'&&!canManage())return subEmergencyDialog();
+if(dialog==='manageAccounts'&&canManageUsers())return '<div class="overlay"><div class="modal"><div class="modalheader"><div><small>ADMINISTRACIÓN DE ACCESOS</small><h2>Usuarios y permisos</h2><span class="muted">Cuentas individuales · Ciclo 2026–2027</span></div><button type="button" class="btn" data-close>✕</button></div>'+
+ '<p class="note">Cada persona tendrá una cuenta propia. Los perfiles nuevos permanecen desactivados hasta asignarles un PIN temporal de 8 números, que deberán sustituir por una contraseña segura al ingresar.</p>'+
+ '<div class="account-list">'+accounts.map(a=>'<div class="account-row"><div><b>'+esc(a.display_name)+'</b><div class="muted small">Usuario: '+esc(a.username)+' · '+esc(roleNames[a.role]||a.role)+'</div></div>'+
+ '<span class="account-status '+(a.active?'account-active':'')+'">'+(a.active?(a.must_change_password?'Activo · cambio de clave pendiente':'Activo'):'Sin activar')+'</span></div>').join('')+'</div>'+
+ '<form id="activate-account"><div class="grid2"><div class="field"><label>Cuenta *</label><select class="input" name="username" required>'+accounts.map(a=>'<option value="'+esc(a.username)+'">'+esc(a.display_name)+' · '+esc(roleNames[a.role]||a.role)+'</option>').join('')+'</select></div>'+
+ '<div class="field"><label>PIN temporal de activación (8 números) *</label><input class="input" type="password" name="initialPassword" inputmode="numeric" pattern="[0-9]{8}" title="Escribe exactamente 8 dígitos" minlength="8" maxlength="8" autocomplete="new-password" required></div></div>'+
+ '<p class="muted small">El PIN temporal dura 7 días y solo sirve para el primer acceso. Después, cada compañero deberá crear su contraseña definitiva de 12 o más caracteres, con mayúscula, minúscula y número. Al restablecer una cuenta se invalidan las sesiones anteriores.</p>'+
+ '<div class="buttons"><button class="btn primary" type="submit">Activar / restablecer cuenta</button><button type="button" class="btn" data-close>Cerrar</button></div></form></div></div>';
+if(dialog==='alerts')return '<div class="overlay"><div class="modal alerts-modal"><div class="modalheader"><div><small>SEGUIMIENTO DE REINCIDENCIAS</small><h2>⚠ Alertas de alumnos</h2><span class="muted">Información real, actualizada desde la base escolar</span></div><button type="button" class="btn" data-close aria-label="Cerrar alertas">✕</button></div>'+alertsMarkup()+'<div class="gap"></div><button type="button" class="btn" data-close>Cerrar ventana</button></div></div>';
+if(dialog==='verifyAlert'){if(!canVerify())return '<div class="overlay"><div class="modal"><h2>Verificación restringida</h2><p>Sólo Administración o Subdirección pueden verificar las alertas.</p><button class="btn" data-close>Cerrar</button></div></div>';
+ const s=student(chosen),a=activeAlerts().find(x=>x.student.id===chosen);
+ if(!s||!a||a.count<3)return '<div class="overlay"><div class="modal"><h2>Sin verificación pendiente</h2><p>No hay una alerta de tres reportes o más para este alumno.</p><button class="btn" data-open-alerts>Volver a alertas</button></div></div>';
+ const proofs=alertProofs(chosen);
+ const report=reportsFor(chosen)[0];
+ return '<div class="overlay"><div class="modal"><div class="modalheader"><div><small>VALIDACIÓN DE MEDIDA ESCOLAR</small><h2>'+esc(s.full_name)+'</h2><span class="muted">'+esc(s.group_code)+' · '+a.count+' reportes</span></div><button type="button" class="btn" data-close>✕</button></div>'+
+ '<p class="note">Selecciona un citatorio o cambio de actividad <b>registrado como realizado</b> y confirma que verificaste la actuación. La alerta quedará archivada, pero los reportes se conservan. Si se registra otro reporte, reaparecerá.</p>'+
+ (proofs.length?'<form id="verify-alert"><label class="field"><span>Actuación comprobada</span><select class="input" name="supporting_followup_id" required>'+proofs.map(f=>'<option value="'+esc(f.id)+'">'+(f.kind==='citatorio'?'Citatorio':'Cambio de actividad')+' · '+esc(date(f.action_date))+' · '+esc(f.detail.slice(0,100))+'</option>').join('')+'</select></label><div class="field"><label>Observación de verificación (opcional)</label><textarea class="input" name="verification_note" rows="2" maxlength="1000" placeholder="Ej. Se cotejó el citatorio recibido en Trabajo Social."></textarea></div><label class="alert-proof"><input type="checkbox" name="acknowledge" required> <b>Confirmo que revisé la actuación y su evidencia.</b><small>No modifica ni borra los reportes originales.</small></label><div class="buttons"><button type="submit" class="btn primary">✓ Verificar y quitar alerta</button><button type="button" class="btn" data-open-alerts>Volver</button></div></form>':
+ '<div class="alert">Todavía no hay un citatorio o cambio de actividad marcado como realizado para este alumno. Primero registra la actuación en uno de sus reportes; no se puede eliminar la alerta sin comprobarla.</div><div class="buttons"><button class="btn primary" data-alert-add="'+esc(s.id)+'">＋ Registrar actuación</button><button class="btn" data-open-alerts>Volver a alertas</button></div>')+
+ '</div></div>';
+}
+if(dialog==='student'){const s=student(chosen);if(!s)return '';const rs=reportsFor(s.id);return '<div class="overlay"><div class="modal"><div class="modalheader"><div><small>EXPEDIENTE DE ALUMNO</small><h2>'+esc(s.full_name)+'</h2><span class="muted">'+esc(s.group_code)+' · Lista '+esc(s.enrollment_no||'—')+' · 2026–2027</span></div><button class="btn" data-close>✕</button></div><div class="heading"><h3>Reportes: '+rs.length+'</h3>'+(canManage()?'<button class="btn" data-edit-student="'+esc(s.id)+'">Editar alumno</button>':'')+'</div>'+reportTable(rs)+'<div class="gap"></div><button class="btn primary" data-download-student-pdf="'+esc(s.id)+'">⇩ Descargar expediente PDF</button><button class="btn" data-close>Cerrar expediente</button></div></div>'}
+if(dialog==='report'){const r=D.reports.find(x=>x.id===chosen);if(!r)return '';const s=student(r.student_id);const fs=fupsFor(r.id);return '<div class="overlay"><div class="modal"><div class="modalheader"><div><small>DETALLE DE REPORTE · '+esc(date(r.report_date))+'</small><h2>'+esc(s?.full_name||'Alumno')+'</h2><span class="muted">'+esc(r.group_code)+' · '+esc(r.subject_snapshot||'Área no indicada')+'</span></div><button class="btn" data-close>✕</button></div>'+severityBadge(r.severity)+'<div class="detail"><b>Motivo</b><p>'+esc(r.reason)+'</p></div><div class="detail"><b>Acuerdos</b><p>'+esc(r.agreements||'No especificados')+'</p></div><div class="detail"><b>Docente</b><p>'+esc(r.teacher_snapshot||'No especificado')+'</p></div><div class="gap"></div><div class="flex" style="justify-content:space-between"><h3 style="margin:0">Seguimiento ('+fs.length+')</h3><button class="btn" data-new-followup="'+esc(r.id)+'">＋ Añadir actuación</button></div><div class="timeline">'+(fs.length?fs.map(f=>'<div class="timeline-item"><b>'+esc(({llamada:'Llamada a familia',firma:'Recepción de firma',citatorio:'Citatorio',medida:'Medida',nota:'Nota'})[f.kind]||f.kind)+'</b> · '+esc(f.status)+'<div class="muted small">'+esc(date(f.action_date))+'</div><div>'+esc(f.detail)+'</div></div>').join(''):'<p class="muted">Sin actuaciones registradas.</p>')+'</div><div class="buttons">'+(canManage()?'<button class="btn primary" data-edit-report="'+esc(r.id)+'">Editar reporte</button>':'')+'<button class="btn primary" data-download-student-pdf="'+esc(r.student_id)+'">⇩ Expediente PDF</button><button class="btn" data-close>Cerrar</button></div></div></div>'}
+if(dialog==='editReport'){const r=D.reports.find(x=>x.id===chosen);if(!r)return '';return '<div class="overlay"><div class="modal"><div class="modalheader"><h2>Editar reporte</h2><button class="btn" data-close>✕</button></div><form id="edit-report">'+reportFields(r)+'<button class="btn primary" type="submit">Guardar cambios</button></form></div></div>'}
+if(dialog==='followup')return '<div class="overlay"><div class="modal"><div class="modalheader"><h2>Agregar seguimiento</h2><button class="btn" data-close>✕</button></div><form id="new-followup"><div class="grid2"><div class="field"><label>Actuación</label><select name="kind" class="input">'+(alertReturnStudent?['citatorio','medida','llamada','firma','nota']:['llamada','firma','citatorio','medida','nota']).map(x=>'<option>'+x+'</option>').join('')+'</select></div><div class="field"><label>Estado</label><select name="status" class="input">'+(alertReturnStudent?['pendiente','realizado','asignado']:['realizado','pendiente','asignado']).map(x=>'<option>'+x+'</option>').join('')+'</select></div><div class="field"><label>Fecha (si se conoce)</label><input name="action_date" type="date" class="input"></div></div><div class="field"><label>Detalle</label><textarea name="detail" class="input" rows="4" required></textarea></div><button type="submit" class="btn primary">Guardar seguimiento</button></form></div></div>';
+if(dialog==='newStudent'||dialog==='editStudent'){const s=dialog==='editStudent'?student(chosen):null;return '<div class="overlay"><div class="modal"><div class="modalheader"><h2>'+(s?'Editar alumno':'Agregar alumno')+'</h2><button class="btn" data-close>✕</button></div><form id="save-student"><div class="field"><label>Nombre completo</label><input class="input" name="full_name" required value="'+esc(s?.full_name||'')+'"></div><div class="grid2"><div class="field"><label>Grupo</label><select name="group_code" class="input">'+['1°A','1°B','1°C','2°A','2°B','2°C','3°A','3°B','3°C'].map(g=>'<option '+((s?.group_code||'1°A')===g?'selected':'')+'>'+g+'</option>').join('')+'</select></div><div class="field"><label>Número de lista</label><input class="input" name="enrollment_no" value="'+esc(s?.enrollment_no||'')+'"></div></div><button class="btn primary" type="submit">Guardar alumno</button></form></div></div>'}
+return ''}
+function render(){
+ if(!key&&!staffToken){app.innerHTML='<div class="login"><div class="login-card"><div class="login-logos"><img class="login-tech-logo" src="/est68/assets/emblema-secundaria-tecnica.svg" alt="Emblema de Educación Secundaria Técnica"></div><div class="login-institution">ESCUELA SECUNDARIA TÉCNICA N.º 68<br>JUCHITLÁN, JALISCO</div><h1>Ingreso EST 68</h1><p>Personal autorizado de la escuela.</p>'+(status?'<div class="alert">'+esc(status)+'</div>':'')+'<form id="login-sub"><div class="field"><label>Nombre de usuario</label><input class="input" name="username" autocomplete="username" required placeholder="Ej. administrador, prefectura o Jorge Loza"></div><div class="field"><label>Contraseña</label><input class="input" name="password" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit">Iniciar sesión</button></form></div></div>';return;}
+ if(!key&&mustChange){app.innerHTML='<div class="login"><div class="login-card"><div class="login-logos"><img class="login-tech-logo" src="/est68/assets/emblema-secundaria-tecnica.svg" alt="Emblema de Educación Secundaria Técnica"></div><div class="login-institution">ESCUELA SECUNDARIA TÉCNICA N.º 68<br>JUCHITLÁN, JALISCO</div><h1>Crear contraseña personal</h1><p>Por seguridad debes sustituir tu PIN temporal por una contraseña definitiva de 12 o más caracteres con mayúscula, minúscula y número. El PIN no podrá utilizarse para consultar expedientes.</p>'+(status?'<div class="alert">'+esc(status)+'</div>':'')+'<form id="change-sub-password"><div class="field"><label>PIN temporal / contraseña inicial</label><input class="input" type="password" name="currentPassword" autocomplete="current-password" required></div><div class="field"><label>Nueva contraseña</label><input class="input" type="password" name="newPassword" minlength="12" autocomplete="new-password" required></div><div class="field"><label>Repetir nueva contraseña</label><input class="input" type="password" name="confirmPassword" minlength="12" autocomplete="new-password" required></div><button class="btn primary" type="submit">Guardar nueva contraseña</button></form><div class="gap"></div><button type="button" class="btn" data-logout>Salir</button></div></div>';return;}
+ if(!D.students.length&&!status){app.innerHTML='<div class="login"><div class="login-card"><div class="login-logos"><img class="login-tech-logo" src="/est68/assets/emblema-secundaria-tecnica.svg" alt="Educación Secundaria Técnica"></div><h1>Conectando con la base escolar…</h1></div></div>';return;}
+ const titles={resumen:'Resumen general',reportes:'Seguimiento de reportes',alumnos:'Directorio de alumnos',captura:'Capturar reporte'};
+ app.innerHTML=shell(titles[tab]||'EST 68',tab==='resumen'?summary():tab==='reportes'?reportScreen():tab==='alumnos'?studentScreen():canCapture()?capture():reportScreen());
+}
+function toast(s){msg=s;setTimeout(()=>{msg='';render()},4000)}
+function csvExport(){const rs=D.reports.filter(r=>(group==='TODOS'||r.group_code===group)&&(severity==='TODAS'||r.severity===severity)&&norm((student(r.student_id)?.full_name||'')+' '+r.reason+' '+r.subject_snapshot).includes(norm(term)));const head=['Alumno','Grado y grupo','Fecha','Motivo','Acuerdos','Materia','Maestro','Tipo de falta','Seguimiento'];const cells=rs.map(r=>[student(r.student_id)?.full_name||'',r.group_code,r.report_date,r.reason,r.agreements,r.subject_snapshot,r.teacher_snapshot,r.severity,fupsFor(r.id).map(f=>f.kind+': '+f.detail+' ('+f.status+')').join(' | ')]);const safe=x=>{let s=String(x??'');if(/^[\s]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};const file='\uFEFF'+[head,...cells].map(r=>r.map(safe).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'text/csv;charset=utf-8'}));a.download='EST68_reportes_2026_2027.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.addEventListener('click',async e=>{if(e.target.classList?.contains('overlay')){if(dialog==='followup')alertReturnStudent='';dialog='';render();return;}const t=e.target.closest('button,[data-report],[data-student]');if(!t)return;try{
+if(t.dataset.downloadStudentPdf){
+ const s=student(t.dataset.downloadStudentPdf);
+ if(!s)throw Error('No se encontró el alumno seleccionado.');
+ if(!window.EST68ExpedientePDF)throw Error('No se ha cargado el generador de expedientes. Recarga la página.');
+ await window.EST68ExpedientePDF.download({student:s,reports:D.reports,followups:D.followups});
+ return;
+}
+if(t.dataset.kpi){
+ const type=t.dataset.kpi;
+ if(type==='alumnos'||type==='reportes'){tab=type;term='';group='TODOS';severity='TODAS';dialog='';}
+ else if(type==='actuaciones')dialog='kpiActuaciones';
+ else if(type==='pendientes')dialog='kpiPendientes';
+ render();return;
+}
+if(t.dataset.groupReport){
+ tab='reportes';group=t.dataset.groupReport;term='';severity='TODAS';dialog='';render();return;
+}
+if(t.hasAttribute('data-dismiss-sub-alarm')){dialog='';render();return;}
+if(t.hasAttribute('data-open-sub-alarm')){if(staffRole==='subdireccion'&&urgentAlerts().length){dialog='subEmergency';render();}return;}
+if(t.hasAttribute('data-logout')){
+ staffToken='';staffRole='';staffName='';mustChange=false;subAlarmArmed=false;lastUrgentSnapshot=[];
+ sessionStorage.removeItem('est68-staff-session');sessionStorage.removeItem('est68-sub-session');sessionStorage.removeItem('est68-test-key');
+ location.replace('/est68/');return;
+}
+if(t.hasAttribute('data-manage-accounts')&&canManageUsers()){const response=await api('accounts');accounts=response.accounts||[];dialog='manageAccounts';render();return;}
+if(t.hasAttribute('data-open-alerts')){dialog='alerts';alertReturnStudent='';render()}else if(t.dataset.alertReview){if(!canVerify())throw Error('La verificación corresponde a Administración y Subdirección.');chosen=t.dataset.alertReview;dialog='verifyAlert';render()}else if(t.dataset.alertAdd){alertReturnStudent=t.dataset.alertAdd;const items=reportsFor(alertReturnStudent);if(!items.length)throw Error('El alumno no tiene reportes.');chosen=items[0].id;dialog='followup';render()}else if(t.dataset.tab){if(t.dataset.tab==='captura'&&!canCapture())throw Error('No tienes permisos para capturar reportes.');tab=t.dataset.tab;term='';group='TODOS';severity='TODAS';dialog='';alertReturnStudent='';render()}else if(t.hasAttribute('data-refresh'))await refresh();else if(t.hasAttribute('data-export'))csvExport();else if(t.hasAttribute('data-print'))window.print();else if(t.dataset.report){chosen=t.dataset.report;dialog='report';render()}else if(t.dataset.student){chosen=t.dataset.student;dialog='student';render()}else if(t.dataset.editReport){chosen=t.dataset.editReport;dialog='editReport';render()}else if(t.dataset.newFollowup){alertReturnStudent='';chosen=t.dataset.newFollowup;dialog='followup';render()}else if(t.hasAttribute('data-new-student')){chosen='';dialog='newStudent';render()}else if(t.dataset.editStudent){chosen=t.dataset.editStudent;dialog='editStudent';render()}else if(t.hasAttribute('data-close')){if(dialog==='followup')alertReturnStudent='';dialog='';render()}}catch(err){status='ERROR: '+err.message;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog){if(dialog==='followup')alertReturnStudent='';dialog='';render();}});
+document.addEventListener('input',e=>{if(e.target.dataset.filter==='term'){const p=e.target.selectionStart;term=e.target.value;render();const next=document.querySelector('[data-filter=term]');if(next){next.focus();next.setSelectionRange(p,p)}}});
+document.addEventListener('change',e=>{if(e.target.dataset.filter==='group'){group=e.target.value;render()}if(e.target.dataset.filter==='severity'){severity=e.target.value;render()}});
+document.addEventListener('submit',async e=>{
+ const form=e.target;if(!['new-report','edit-report','new-followup','save-student','verify-alert','login-sub','change-sub-password','activate-account'].includes(form.id))return;
+ e.preventDefault();const b=form.querySelector('button[type=submit]');b.disabled=true;
+ try{
+  const payload=Object.fromEntries(new FormData(form).entries());
+  if(form.id==='login-sub'){
+   const out=await api('login',{username:payload.username,password:payload.password});
+   staffToken=out.session;staffName=out.name;staffRole=out.role;mustChange=out.mustChange;sessionStorage.setItem('est68-staff-session',staffToken);sessionStorage.removeItem('est68-sub-session');status='';subAlarmArmed=staffRole==='subdireccion';lastUrgentSnapshot=[];
+   if(mustChange)render();else await refresh();
+   return;
+  }
+  if(form.id==='change-sub-password'){
+   if(payload.newPassword!==payload.confirmPassword)throw Error('Las contraseñas nuevas no coinciden.');
+   const out=await api('changePassword',{currentPassword:payload.currentPassword,newPassword:payload.newPassword});
+   staffToken=out.session;staffRole=out.role||staffRole;sessionStorage.setItem('est68-staff-session',staffToken);sessionStorage.removeItem('est68-sub-session');mustChange=false;status='';subAlarmArmed=staffRole==='subdireccion';lastUrgentSnapshot=[];await refresh();return;
+  }
+  if(form.id==='activate-account'){
+   if(!canManageUsers())throw Error('La administración de usuarios requiere iniciar sesión con tu cuenta personal de Administrador.');
+   await api('activateAccount',{username:payload.username,initialPassword:payload.initialPassword});
+   const out=await api('accounts');accounts=out.accounts||[];
+   dialog='manageAccounts';render();toast('Cuenta activada y contraseña inicial configurada. El usuario deberá cambiarla al ingresar.');return;
+  }
+  if(form.id==='verify-alert'){
+   if(!form.querySelector('[name=acknowledge]').checked)throw Error('Debes confirmar que verificaste la actuación.');
+   const proof=D.followups.find(f=>f.id===payload.supporting_followup_id);
+   if(!proof)throw Error('No se encuentra la evidencia seleccionada.');
+   const id=chosen;
+   await api('verifyAlert',{student_id:id,supporting_followup_id:proof.id,action_kind:proof.kind==='citatorio'?'citatorio':'cambio_actividad',verification_note:payload.verification_note||'',confirmation:'VERIFICAR'});
+   await refresh();dialog='alerts';render();toast('Actuación verificada: alerta archivada. Se conserva el historial.');
+   return;
+  }
+  let op='';
+  if(form.id==='new-report'){op='saveReport'}
+  else if(form.id==='edit-report'){op='saveReport';payload.id=chosen}
+  else if(form.id==='new-followup'){op='saveFollowup';payload.report_id=chosen}
+  else if(form.id==='save-student'){op='saveStudent';if(dialog==='editStudent')payload.id=chosen}
+  const returnId=form.id==='new-followup'?alertReturnStudent:'';
+  await api(op,payload);
+  dialog='';tab=form.id==='save-student'?'alumnos':'reportes';
+  await refresh();
+  if(returnId){alertReturnStudent='';chosen=returnId;dialog='verifyAlert';render();toast('Seguimiento registrado. Ahora puedes verificar la actuación.');}
+  else toast('Registro guardado correctamente en la base escolar.');
+ }catch(err){status='ERROR: '+err.message;render()}
+ finally{b.disabled=false}
+});
+async function start(){if(key){await refresh();return;}if(staffToken){try{const who=await api('sessionInfo');staffName=who.name;staffRole=who.role;mustChange=who.mustChange;if(mustChange)render();else{subAlarmArmed=staffRole==='subdireccion';lastUrgentSnapshot=[];await refresh();}return;}catch{staffToken='';sessionStorage.removeItem('est68-sub-session');sessionStorage.removeItem('est68-staff-session');staffRole='';}}render();}
+start();
+})();
+</script></body></html>
