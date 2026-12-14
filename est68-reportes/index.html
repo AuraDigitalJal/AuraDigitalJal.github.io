@@ -124,7 +124,7 @@ tr.data:hover{background:#faf4e9}
 .account-status.account-active{background:#e7f3e9;color:#285e39}
 @media(max-width:580px){.account-row{flex-direction:column;align-items:flex-start}.account-status{white-space:normal}}
 </style></head><body><div id="app"><div class="login"><div class="login-card"><b>EST 68</b><h1>Preparando plataforma…</h1><p>Verificando acceso de prueba.</p></div></div></div><script src="/est68/assets/jspdf.umd.min.js"></script>
-<script src="/est68/assets/expediente-pdf.js"></script>
+<script src="/est68/assets/expediente-pdf.js?v=20261214-preview"></script>
 <script>
 (function(){'use strict';
 const app=document.getElementById('app');
@@ -274,7 +274,7 @@ if(dialog==='verifyAlert'){if(!canVerify())return '<div class="overlay"><div cla
  '<div class="alert">Todavía no hay un citatorio o cambio de actividad marcado como realizado para este alumno. Primero registra la actuación en uno de sus reportes; no se puede eliminar la alerta sin comprobarla.</div><div class="buttons"><button class="btn primary" data-alert-add="'+esc(s.id)+'">＋ Registrar actuación</button><button class="btn" data-open-alerts>Volver a alertas</button></div>')+
  '</div></div>';
 }
-if(dialog==='student'){const s=student(chosen);if(!s)return '';const rs=reportsFor(s.id);return '<div class="overlay"><div class="modal"><div class="modalheader"><div><small>EXPEDIENTE DE ALUMNO</small><h2>'+esc(s.full_name)+'</h2><span class="muted">'+esc(s.group_code)+' · Lista '+esc(s.enrollment_no||'—')+' · 2026–2027</span></div><button class="btn" data-close>✕</button></div><div class="heading"><h3>Reportes: '+rs.length+'</h3>'+(canManage()?'<button class="btn" data-edit-student="'+esc(s.id)+'">Editar alumno</button>':'')+'</div>'+reportTable(rs)+'<div class="gap"></div><button class="btn primary" data-download-student-pdf="'+esc(s.id)+'">⇩ Descargar expediente PDF</button><button class="btn" data-close>Cerrar expediente</button></div></div>'}
+if(dialog==='student'){const s=student(chosen);if(!s)return '';const rs=reportsFor(s.id);return '<div class="overlay"><div class="modal"><div class="modalheader"><div><small>EXPEDIENTE DE ALUMNO</small><h2>'+esc(s.full_name)+'</h2><span class="muted">'+esc(s.group_code)+' · Lista '+esc(s.enrollment_no||'—')+' · 2026–2027</span></div><button class="btn" data-close>✕</button></div><div class="heading"><h3>Reportes: '+rs.length+'</h3>'+(canManage()?'<button class="btn" data-edit-student="'+esc(s.id)+'">Editar alumno</button>':'')+'</div>'+reportTable(rs)+'<div class="gap"></div><div class="buttons" style="flex-wrap:wrap"><button class="btn primary" data-view-student-pdf="'+esc(s.id)+'">Ver expediente PDF</button><button class="btn" data-download-student-pdf="'+esc(s.id)+'">⇩ Descargar expediente PDF</button><button class="btn" data-close>Cerrar expediente</button></div><div data-preview-fallback></div></div></div>'}
 if(dialog==='report'){const r=D.reports.find(x=>x.id===chosen);if(!r)return '';const s=student(r.student_id);const fs=fupsFor(r.id);return '<div class="overlay"><div class="modal"><div class="modalheader"><div><small>DETALLE DE REPORTE · '+esc(date(r.report_date))+'</small><h2>'+esc(s?.full_name||'Alumno')+'</h2><span class="muted">'+esc(r.group_code)+' · '+esc(r.subject_snapshot||'Área no indicada')+'</span></div><button class="btn" data-close>✕</button></div>'+severityBadge(r.severity)+'<div class="detail"><b>Motivo</b><p>'+esc(r.reason)+'</p></div><div class="detail"><b>Acuerdos</b><p>'+esc(r.agreements||'No especificados')+'</p></div><div class="detail"><b>Docente</b><p>'+esc(r.teacher_snapshot||'No especificado')+'</p></div><div class="gap"></div><div class="flex" style="justify-content:space-between"><h3 style="margin:0">Seguimiento ('+fs.length+')</h3><button class="btn" data-new-followup="'+esc(r.id)+'">＋ Añadir actuación</button></div><div class="timeline">'+(fs.length?fs.map(f=>'<div class="timeline-item"><b>'+esc(({llamada:'Llamada a familia',firma:'Recepción de firma',citatorio:'Citatorio',medida:'Medida',nota:'Nota'})[f.kind]||f.kind)+'</b> · '+esc(f.status)+'<div class="muted small">'+esc(date(f.action_date))+'</div><div>'+esc(f.detail)+'</div></div>').join(''):'<p class="muted">Sin actuaciones registradas.</p>')+'</div><div class="buttons">'+(canManage()?'<button class="btn primary" data-edit-report="'+esc(r.id)+'">Editar reporte</button>':'')+'<button class="btn primary" data-download-student-pdf="'+esc(r.student_id)+'">⇩ Expediente PDF</button><button class="btn" data-close>Cerrar</button></div></div></div>'}
 if(dialog==='editReport'){const r=D.reports.find(x=>x.id===chosen);if(!r)return '';return '<div class="overlay"><div class="modal"><div class="modalheader"><h2>Editar reporte</h2><button class="btn" data-close>✕</button></div><form id="edit-report">'+reportFields(r)+'<button class="btn primary" type="submit">Guardar cambios</button></form></div></div>'}
 if(dialog==='followup')return '<div class="overlay"><div class="modal"><div class="modalheader"><h2>Agregar seguimiento</h2><button class="btn" data-close>✕</button></div><form id="new-followup"><div class="grid2"><div class="field"><label>Actuación</label><select name="kind" class="input">'+(alertReturnStudent?['citatorio','medida','llamada','firma','nota']:['llamada','firma','citatorio','medida','nota']).map(x=>'<option>'+x+'</option>').join('')+'</select></div><div class="field"><label>Estado</label><select name="status" class="input">'+(alertReturnStudent?['pendiente','realizado','asignado']:['realizado','pendiente','asignado']).map(x=>'<option>'+x+'</option>').join('')+'</select></div><div class="field"><label>Fecha (si se conoce)</label><input name="action_date" type="date" class="input"></div></div><div class="field"><label>Detalle</label><textarea name="detail" class="input" rows="4" required></textarea></div><button type="submit" class="btn primary">Guardar seguimiento</button></form></div></div>';
@@ -290,6 +290,30 @@ function render(){
 function toast(s){msg=s;setTimeout(()=>{msg='';render()},4000)}
 function csvExport(){const rs=D.reports.filter(r=>(group==='TODOS'||r.group_code===group)&&(severity==='TODAS'||r.severity===severity)&&norm((student(r.student_id)?.full_name||'')+' '+r.reason+' '+r.subject_snapshot).includes(norm(term)));const head=['Alumno','Grado y grupo','Fecha','Motivo','Acuerdos','Materia','Maestro','Tipo de falta','Seguimiento'];const cells=rs.map(r=>[student(r.student_id)?.full_name||'',r.group_code,r.report_date,r.reason,r.agreements,r.subject_snapshot,r.teacher_snapshot,r.severity,fupsFor(r.id).map(f=>f.kind+': '+f.detail+' ('+f.status+')').join(' | ')]);const safe=x=>{let s=String(x??'');if(/^[\s]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};const file='\uFEFF'+[head,...cells].map(r=>r.map(safe).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'text/csv;charset=utf-8'}));a.download='EST68_reportes_2026_2027.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 document.addEventListener('click',async e=>{if(e.target.classList?.contains('overlay')){if(dialog==='followup')alertReturnStudent='';dialog='';render();return;}const t=e.target.closest('button,[data-report],[data-student]');if(!t)return;try{
+if(t.dataset.viewStudentPdf){
+ const s=student(t.dataset.viewStudentPdf);
+ if(!s)throw Error('No se encontró el alumno seleccionado.');
+ if(!window.EST68ExpedientePDF?.preview)throw Error('Actualiza la página para cargar la vista previa.');
+ t.disabled=true;
+ let popup=null,previewUrl='';
+ try{
+  try{popup=window.open('','_blank');if(popup){popup.opener=null;popup.document.title='Preparando expediente';popup.document.body.textContent='Preparando expediente PDF…';}}catch(_){}
+  const preview=await window.EST68ExpedientePDF.preview({student:s,reports:D.reports,followups:D.followups});
+  previewUrl=preview.url;
+  let opened=false;
+  try{if(popup&&!popup.closed){popup.location.replace(previewUrl);opened=true;}}catch(_){}
+  if(!opened){
+   if(popup&&!popup.closed)try{popup.close()}catch(_){}
+   const host=document.querySelector('[data-preview-fallback]');
+   if(!host) {URL.revokeObjectURL(previewUrl);return;}
+   const previous=host.querySelector('a[data-generated-pdf]');if(previous)URL.revokeObjectURL(previous.href);
+   const a=document.createElement('a');a.href=previewUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='btn';a.setAttribute('data-generated-pdf','');a.textContent='Abrir PDF generado';
+   host.replaceChildren(a);
+  }
+ }catch(err){if(previewUrl)URL.revokeObjectURL(previewUrl);if(popup&&!popup.closed)try{popup.close()}catch(_){}throw err;}
+ finally{t.disabled=false;}
+ return;
+}
 if(t.dataset.downloadStudentPdf){
  const s=student(t.dataset.downloadStudentPdf);
  if(!s)throw Error('No se encontró el alumno seleccionado.');
