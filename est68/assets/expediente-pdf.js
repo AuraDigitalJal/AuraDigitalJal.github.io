@@ -46,7 +46,7 @@ async function build({student,reports,followups}){
  const records=[...(reports||[])].filter(r=>r.student_id===s.id).sort((a,b)=>String(a.report_date||'').localeCompare(String(b.report_date||''))||String(a.created_at||'').localeCompare(String(b.created_at||'')));
  const acts=[...(followups||[])];
  const schoolLogo=await logoPng('/est68/assets/emblema-secundaria-tecnica.svg');
- const doc=new PDF({orientation:'landscape',unit:'mm',format:'letter',compress:true});
+ const doc=new PDF({orientation:'portrait',unit:'mm',format:'letter',compress:true});
  const pageW=doc.internal.pageSize.getWidth();
  const pageH=doc.internal.pageSize.getHeight();
  const BOTTOM=pageH-23;
@@ -54,7 +54,7 @@ async function build({student,reports,followups}){
  let y=0,page=0;
  function color(rgb){doc.setTextColor(...rgb)}
  function topPage(first){
-  if(page)doc.addPage('letter','landscape');
+  if(page)doc.addPage('letter','portrait');
   page+=1;
   doc.setFillColor(...WINE);doc.rect(0,0,pageW,5,'F');
   if(first){
