@@ -132,21 +132,23 @@ const esc=s=>String(s===null||s===undefined?'':s).replace(/[&<>"']/g,c=>({'&':'&
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const severityBadge=s=>'<span class="badge '+esc((s||'SIN CLASIFICAR').replaceAll(' ','_'))+'">'+esc(s||'SIN CLASIFICAR')+'</span>';
 const DEVICE_KEY='est68-reportes-device-v1', DEVICE_TTL=7*24*60*60*1000;
+const sessionStore=(()=>{try{return window.sessionStorage;}catch{return null;}})();
+const localStore=(()=>{try{return window.localStorage;}catch{return null;}})();
 const storeGet=(store,k)=>{try{return store.getItem(k)||'';}catch{return '';}};
 const storeSet=(store,k,v)=>{try{store.setItem(k,v);return true;}catch{return false;}};
 const storeRemove=(store,k)=>{try{store.removeItem(k);}catch{}};
 const validKeyFormat=k=>typeof k==='string'&&/^[A-Za-z0-9_-]{31,180}$/.test(k);
-function readDevice(){try{const d=JSON.parse(storeGet(localStorage,DEVICE_KEY)||'null');if(d&&validKeyFormat(d.key)&&Number.isFinite(d.expires)&&d.expires>Date.now())return d.key;}catch{}storeRemove(localStorage,DEVICE_KEY);return '';}
-function rememberDevice(k){return validKeyFormat(k)&&storeSet(localStorage,DEVICE_KEY,JSON.stringify({key:k,expires:Date.now()+DEVICE_TTL}));}
-function clearAccess(){storeRemove(localStorage,DEVICE_KEY);['est68-test-key','est68-staff-session','est68-sub-session'].forEach(k=>storeRemove(sessionStorage,k));}
+function readDevice(){try{const d=JSON.parse(storeGet(localStore,DEVICE_KEY)||'null');if(d&&validKeyFormat(d.key)&&Number.isFinite(d.expires)&&d.expires>Date.now())return d.key;}catch{}storeRemove(localStore,DEVICE_KEY);return '';}
+function rememberDevice(k){return validKeyFormat(k)&&storeSet(localStore,DEVICE_KEY,JSON.stringify({key:k,expires:Date.now()+DEVICE_TTL}));}
+function clearAccess(){storeRemove(localStore,DEVICE_KEY);['est68-test-key','est68-staff-session','est68-sub-session'].forEach(k=>storeRemove(sessionStore,k));}
 const params=new URLSearchParams(location.search);
 const linkMatch=(location.hash||'').match(/^#acceso=([A-Za-z0-9_-]{31,180})$/);
 let rememberOnSuccess=!!linkMatch&&params.get('recordar')==='1';
-let key=linkMatch?linkMatch[1]:(readDevice()||storeGet(sessionStorage,'est68-test-key'));
+let key=linkMatch?linkMatch[1]:(readDevice()||storeGet(sessionStore,'est68-test-key'));
 if(!validKeyFormat(key))key='';
-if(linkMatch){storeSet(sessionStorage,'est68-test-key',key);params.delete('recordar');const query=params.toString();try{history.replaceState(null,'',location.pathname+(query?'?'+query:''));}catch{}}
+function cleanAccessUrl(){params.delete('recordar');const query=params.toString();try{history.replaceState(null,'',location.pathname+(query?'?'+query:''));}catch{}}
 let D={students:[],reports:[],followups:[],teachers:[],subjects:[],assignments:[],alertVerifications:[]},tab='resumen',term='',group='TODOS',severity='TODAS',dialog='',chosen='',msg='',status='',alertReturnStudent='',accounts=[];
-let staffToken=sessionStorage.getItem('est68-staff-session')||sessionStorage.getItem('est68-sub-session')||'',staffName='Personal autorizado',staffRole=key?'administrador':'',mustChange=false;
+let staffToken=storeGet(sessionStore,'est68-staff-session')||storeGet(sessionStore,'est68-sub-session')||'',staffName='Personal autorizado',staffRole=key?'administrador':'',mustChange=false;
 const roleNames={administrador:'Administrador',prefectura:'Prefectura',trabajo_social:'Trabajo Social',subdireccion:'Subdirección'};
 const canManage=()=>!!key||staffRole==='administrador';
 const canManageUsers=()=>!key&&staffRole==='administrador';
@@ -327,19 +329,19 @@ document.addEventListener('submit',async e=>{
     const candidate=String(payload.password||'').trim();
     const who=await api('adminLogin',{username:'administrador',password:candidate,remember:payload.rememberDevice==='1'},'');
     if(who.role!=='administrador'||!validKeyFormat(who.session))throw Error('No se recibió una sesión administrativa válida.');
-    key=who.session;storeSet(sessionStorage,'est68-test-key',key);rememberOnSuccess=payload.rememberDevice==='1';if(!rememberOnSuccess)storeRemove(localStorage,DEVICE_KEY);
-    staffToken='';sessionStorage.removeItem('est68-staff-session');sessionStorage.removeItem('est68-sub-session');
+    key=who.session;storeSet(sessionStore,'est68-test-key',key);rememberOnSuccess=payload.rememberDevice==='1';if(!rememberOnSuccess)storeRemove(localStore,DEVICE_KEY);
+    staffToken='';storeRemove(sessionStore,'est68-staff-session');storeRemove(sessionStore,'est68-sub-session');
     staffName=who.name||'Administrador';staffRole=who.role;mustChange=false;status='';await refresh();return;
    }
    const out=await api('login',{username:payload.username,password:payload.password});
-   staffToken=out.session;staffName=out.name;staffRole=out.role;mustChange=out.mustChange;sessionStorage.setItem('est68-staff-session',staffToken);sessionStorage.removeItem('est68-sub-session');status='';subAlarmArmed=staffRole==='subdireccion';lastUrgentSnapshot=[];
+   staffToken=out.session;staffName=out.name;staffRole=out.role;mustChange=out.mustChange;storeSet(sessionStore,'est68-staff-session',staffToken);storeRemove(sessionStore,'est68-sub-session');status='';subAlarmArmed=staffRole==='subdireccion';lastUrgentSnapshot=[];
    if(mustChange)render();else await refresh();
    return;
   }
   if(form.id==='change-sub-password'){
    if(payload.newPassword!==payload.confirmPassword)throw Error('Las contraseñas nuevas no coinciden.');
    const out=await api('changePassword',{currentPassword:payload.currentPassword,newPassword:payload.newPassword});
-   staffToken=out.session;staffRole=out.role||staffRole;sessionStorage.setItem('est68-staff-session',staffToken);sessionStorage.removeItem('est68-sub-session');mustChange=false;status='';subAlarmArmed=staffRole==='subdireccion';lastUrgentSnapshot=[];await refresh();return;
+   staffToken=out.session;staffRole=out.role||staffRole;storeSet(sessionStore,'est68-staff-session',staffToken);storeRemove(sessionStore,'est68-sub-session');mustChange=false;status='';subAlarmArmed=staffRole==='subdireccion';lastUrgentSnapshot=[];await refresh();return;
   }
   if(form.id==='activate-account'){
    if(!canManageUsers())throw Error('La administración de usuarios requiere iniciar sesión con tu cuenta personal de Administrador.');
@@ -370,7 +372,7 @@ document.addEventListener('submit',async e=>{
  }catch(err){status='ERROR: '+err.message;render()}
  finally{b.disabled=false}
 });
-async function start(){if(key){await refresh();return;}if(staffToken){try{const who=await api('sessionInfo');staffName=who.name;staffRole=who.role;mustChange=who.mustChange;if(mustChange)render();else{subAlarmArmed=staffRole==='subdireccion';lastUrgentSnapshot=[];await refresh();}return;}catch{staffToken='';sessionStorage.removeItem('est68-sub-session');sessionStorage.removeItem('est68-staff-session');staffRole='';}}render();}
+async function start(){if(linkMatch&&key){try{const who=await api('adminLogin',{username:'administrador',password:key,remember:rememberOnSuccess},'');if(who.role!=='administrador'||!validKeyFormat(who.session))throw Error('No se recibió una sesión administrativa válida.');key=who.session;storeSet(sessionStore,'est68-test-key',key);cleanAccessUrl();}catch(e){key='';staffRole='';status='ERROR: '+e.message;render();return;}}if(key){await refresh();return;}if(staffToken){try{const who=await api('sessionInfo');staffName=who.name;staffRole=who.role;mustChange=who.mustChange;if(mustChange)render();else{subAlarmArmed=staffRole==='subdireccion';lastUrgentSnapshot=[];await refresh();}return;}catch{staffToken='';storeRemove(sessionStore,'est68-sub-session');storeRemove(sessionStore,'est68-staff-session');staffRole='';}}render();}
 start();
 })();
 </script></body></html>
