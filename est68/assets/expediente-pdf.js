@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const WINE=[123,44,42],SAND=[231,213,167],DARK=[37,37,37],MUTED=[100,96,91],LINE=[212,207,199],WHITE=[255,255,255];
-const LEFT=17,RIGHT=17,BOTTOM=258;
+const LEFT=17,RIGHT=17;
 const kinds={llamada:'Llamada a familia',firma:'Recepción de firma',citatorio:'Citatorio',medida:'Medida',nota:'Nota'};
 const statuses={realizado:'Realizado',pendiente:'Pendiente',asignado:'Asignado'};
 function plain(s,otherwise='No especificado'){
@@ -46,26 +46,27 @@ async function build({student,reports,followups}){
  const records=[...(reports||[])].filter(r=>r.student_id===s.id).sort((a,b)=>String(a.report_date||'').localeCompare(String(b.report_date||''))||String(a.created_at||'').localeCompare(String(b.created_at||'')));
  const acts=[...(followups||[])];
  const schoolLogo=await logoPng('/est68/assets/emblema-secundaria-tecnica.svg');
- const doc=new PDF({orientation:'portrait',unit:'mm',format:'letter',compress:true});
+ const doc=new PDF({orientation:'landscape',unit:'mm',format:'letter',compress:true});
  const pageW=doc.internal.pageSize.getWidth();
  const pageH=doc.internal.pageSize.getHeight();
+ const BOTTOM=pageH-23;
  const bodyX=LEFT+5,bodyW=pageW-LEFT-RIGHT-10;
  let y=0,page=0;
  function color(rgb){doc.setTextColor(...rgb)}
  function topPage(first){
-  if(page)doc.addPage();
+  if(page)doc.addPage('letter','landscape');
   page+=1;
   doc.setFillColor(...WINE);doc.rect(0,0,pageW,5,'F');
   if(first){
-   if(schoolLogo)try{doc.addImage(schoolLogo,'PNG',LEFT,11,18,22)}catch(_){}
+   if(schoolLogo)try{doc.addImage(schoolLogo,'PNG',LEFT,8,18,22)}catch(_){}
    color(DARK);doc.setFont('helvetica','bold');doc.setFontSize(10.2);
-   doc.text('ESCUELA SECUNDARIA TÉCNICA N.º 68',pageW/2,17,{align:'center'});
+   doc.text('ESCUELA SECUNDARIA TÉCNICA N.º 68',pageW/2,13,{align:'center'});
    doc.setFont('helvetica','normal');doc.setFontSize(8.5);
-   doc.text('JUCHITLÁN, JALISCO',pageW/2,23,{align:'center'});
+   doc.text('JUCHITLÁN, JALISCO',pageW/2,19,{align:'center'});
    color(WINE);doc.setFont('helvetica','bold');doc.setFontSize(15);
-   doc.text('EXPEDIENTE DISCIPLINARIO',pageW/2,43,{align:'center'});
-   doc.setDrawColor(...WINE);doc.setLineWidth(.55);doc.line(LEFT,49,pageW-RIGHT,49);
-   y=56;
+   doc.text('EXPEDIENTE DISCIPLINARIO',pageW/2,30,{align:'center'});
+   doc.setDrawColor(...WINE);doc.setLineWidth(.55);doc.line(LEFT,35,pageW-RIGHT,35);
+   y=42;
   }else{
    color(WINE);doc.setFont('helvetica','bold');doc.setFontSize(10.3);
    doc.text('EST 68  /  EXPEDIENTE DISCIPLINARIO',LEFT,17);
@@ -88,6 +89,7 @@ async function build({student,reports,followups}){
  }
  function wrapped(label,value){
   const text=plain(value);
+  doc.setFont('helvetica','normal');doc.setFontSize(9.4);
   const textLines=doc.splitTextToSize(text,bodyW);
   enough(12);
   color(WINE);doc.setFont('helvetica','bold');doc.setFontSize(7.8);
@@ -96,13 +98,14 @@ async function build({student,reports,followups}){
   doc.setFont('helvetica','normal');doc.setFontSize(9.4);color(DARK);
   for(const line of textLines){
    enough(5.2);
+   doc.setFont('helvetica','normal');doc.setFontSize(9.4);color(DARK);
    doc.text(line,bodyX,y);
    y+=4.45;
   }
   y+=3.1;
  }
  function reportHead(r,n){
-  enough(19);
+  enough(33);
   const x=LEFT,boxWidth=pageW-LEFT-RIGHT;
   doc.setFillColor(...SAND);doc.roundedRect(x,y,boxWidth,14,2,2,'F');
   color(DARK);doc.setFont('helvetica','bold');doc.setFontSize(9.7);
