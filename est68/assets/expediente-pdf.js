@@ -38,7 +38,7 @@ async function logoPng(url){
   img.src=url;
  });
 }
-async function download({student,reports,followups}){
+async function build({student,reports,followups}){
  if(!student||typeof student!=='object')throw Error('Selecciona un alumno válido.');
  const PDF=window.jspdf&&window.jspdf.jsPDF;
  if(!PDF)throw Error('No se cargó el generador de PDF. Actualiza la página e inténtalo de nuevo.');
@@ -177,8 +177,16 @@ async function download({student,reports,followups}){
   doc.text('Página '+n+' de '+total,pageW-RIGHT,pageH-12.6,{align:'right'});
  }
  const filename='EST68_Expediente_Disciplinario_'+safeFile(s.full_name)+'_'+safeFile(s.group_code)+'.pdf';
+ return {doc,filename};
+}
+async function download(options){
+ const {doc,filename}=await build(options);
  doc.save(filename);
  return filename;
 }
-window.EST68ExpedientePDF={download};
+async function preview(options){
+ const {doc,filename}=await build(options);
+ return {url:URL.createObjectURL(doc.output('blob')),filename};
+}
+window.EST68ExpedientePDF={download,preview};
 })();
